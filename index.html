@@ -22,7 +22,33 @@
             --select-btn: #576574;
         }
 
-        * { box-sizing: border-box; }
+        * {
+            box-sizing: border-box;
+            scrollbar-width: thin;
+            scrollbar-color: #d49400 #04150e;
+        }
+
+        /* --- BARRA DE ROLAGEM TEMÁTICA (ANO NOVO + MEGA DA VIRADA) --- */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #04150e;
+            border-left: 1px solid rgba(255, 215, 0, 0.16);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #ffd700 0%, #209869 52%, #d49400 100%);
+            border-radius: 999px;
+            border: 2px solid #04150e;
+            box-shadow: inset 0 0 6px rgba(255, 246, 194, 0.45);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #fff6c2 0%, #00ff88 50%, #ffd700 100%);
+        }
+        ::-webkit-scrollbar-corner {
+            background: #04150e;
+        }
 
         @keyframes goldShimmer {
             0% { background-position: 0% 50%; }
@@ -786,7 +812,7 @@
         // SENHAS E CONFIG
         const MASTER_PASSWORD = '121212adm';
         const TAB_PASSWORDS = {
-            'TAB_GERAL': '121212',
+            'TAB_GERAL': '121212g',
             'Contabilidade': '121212',
             'Trabalho': '0000'
         };
@@ -1120,8 +1146,12 @@
         }
 
         // --- ABAS / BOLÕES ---
+        function isTabUnlocked(tabId) {
+            return isAdminMode || unlockedTabs.has(TAB_GERAL) || unlockedTabs.has(tabId);
+        }
+
         async function attemptSelectTab(tabId) {
-            if (isAdminMode) {
+            if (isTabUnlocked(tabId)) {
                 selectTab(tabId);
                 return;
             }
@@ -1129,7 +1159,7 @@
             const tabObj = localTabs.find(t => t.id === tabId);
             const passwordKey = (tabId === TAB_GERAL) ? 'TAB_GERAL' : tabObj?.name;
 
-            if (passwordKey && TAB_PASSWORDS[passwordKey] && !unlockedTabs.has(tabId)) {
+            if (passwordKey && TAB_PASSWORDS[passwordKey] && !isTabUnlocked(tabId)) {
                 const label = passwordKey === 'TAB_GERAL' ? 'Geral' : passwordKey;
                 const input = await openDialog({
                     title: `🔒 Protegido: ${label}`,
@@ -1143,9 +1173,17 @@
 
                 if (input === TAB_PASSWORDS[passwordKey]) {
                     unlockedTabs.add(tabId);
+                    if (tabId === TAB_GERAL) {
+                        localTabs.forEach((t) => unlockedTabs.add(t.id));
+                    }
                     saveUnlockedTabsToSession();
                     selectTab(tabId);
-                    showToast(`🍀 Aba ${label} desbloqueada!`, 'success');
+                    showToast(
+                        tabId === TAB_GERAL
+                            ? '🍀 Aba Geral e todas as demais abas desbloqueadas!'
+                            : `🍀 Aba ${label} desbloqueada!`,
+                        'success'
+                    );
                 } else {
                     showToast('Senha incorreta!', 'error');
                 }
@@ -1307,7 +1345,7 @@
                 }
 
                 const passwordKey = tab.isGeral ? 'TAB_GERAL' : tab.name;
-                const tabLocked = !isAdminMode && Boolean(TAB_PASSWORDS[passwordKey]) && !unlockedTabs.has(tab.id);
+                const tabLocked = Boolean(TAB_PASSWORDS[passwordKey]) && !isTabUnlocked(tab.id);
 
                 const labelSpan = document.createElement('span');
                 if (tab.isGeral) {
@@ -1424,7 +1462,7 @@
 
             const isGeral = currentTabId === TAB_GERAL;
             const passwordKey = isGeral ? 'TAB_GERAL' : localTabs.find(t => t.id === currentTabId)?.name;
-            const isLocked = !isAdminMode && passwordKey && TAB_PASSWORDS[passwordKey] && !unlockedTabs.has(currentTabId);
+            const isLocked = Boolean(passwordKey && TAB_PASSWORDS[passwordKey]) && !isTabUnlocked(currentTabId);
 
             if (isLocked) {
                 const lockedDiv = document.createElement('div');
