@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🎆 Mega da Virada • Feliz Ano Novo 🥂</title>
+    <style>
+        :root {
+            --primary: #209869;
+            --primary-bright: #00e676;
+            --gold-light: #fff6c2;
+            --gold: #ffd700;
+            --gold-deep: #d49400;
+            --bg-midnight: #04120d;
+            --bg-emerald: #08241a;
+            --bg-card: #0b261c;
+            --alert: #e74c3c;
+            --quadra: #f1c40f;
+            --quina: #ff7b00;
+            --sena: #00ff88;
+            --import-btn: #00a8ff;
+            --select-btn: #576574;
+        }
+
+        * { box-sizing: border-box; }
+
+        @keyframes goldShimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 12px rgba(255, 215, 0, 0.45), 0 0 24px rgba(0, 255, 136, 0.25); }
+            50% { box-shadow: 0 0 22px rgba(255, 215, 0, 0.85), 0 0 40px rgba(0, 255, 136, 0.55); }
+        }
+
+        @keyframes senaJackpot {
+            0%, 100% {
+                box-shadow: 0 0 18px rgba(0, 255, 136, 0.8), 0 0 36px rgba(255, 215, 0, 0.7);
+                transform: scale(1.02);
+            }
+            50% {
+                box-shadow: 0 0 30px rgba(255, 215, 0, 0.95), 0 0 55px rgba(0, 255, 136, 0.9);
+                transform: scale(1.04);
+            }
+        }
+
+        @keyframes ballPop {
+            0% { transform: scale(0.4) rotate(-20deg); opacity: 0; }
+            70% { transform: scale(1.15) rotate(5deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.45; transform: scale(0.92); }
+            50% { opacity: 1; transform: scale(1.15); }
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: radial-gradient(circle at top, #0d3b29 0%, #061a12 45%, #030d09 100%);
+            color: #f4f9f6;
+            margin: 0; padding: 0;
+            height: 100vh;
+            height: 100dvh;
+            display: flex; flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* --- FOGOS DE ARTIFÍCIO ANIMADOS --- */
+        #fireworks-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.85;
+        }
+
+        /* Garante que o conteúdo fique acima do canvas de fogos */
+        .hero-draw-section,
+        .tabs-wrapper,
+        .tools-bar,
+        .main-content {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* --- ÁREA DE SORTEIO (ANO NOVO + MEGA DA VIRADA) --- */
+        .hero-draw-section {
+            background: linear-gradient(160deg, rgba(6, 36, 24, 0.94) 0%, rgba(12, 54, 37, 0.92) 50%, rgba(5, 22, 16, 0.96) 100%);
+            color: white;
+            padding: 10px 12px 12px 12px;
+            display: flex; flex-direction: column; align-items: center;
+            border-bottom: 3px solid transparent;
+            border-image: linear-gradient(90deg, #b8860b, #ffd700, #fff6c2, #00ff88, #ffd700, #b8860b) 1;
+            box-shadow: 0 6px 26px rgba(0, 0, 0, 0.65), 0 0 24px rgba(255, 215, 0, 0.18);
+            z-index: 100;
+            flex-shrink: 0;
+        }
+
+        .hero-header-row {
+            display: flex; align-items: center; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; justify-content: center;
+        }
+
+        .hero-title {
+            font-size: 0.95rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 0;
+            background: linear-gradient(90deg, #fff6c2, #ffd700, #00ff88, #ffd700, #fff6c2);
+            background-size: 250% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: goldShimmer 4s linear infinite;
+            text-shadow: 0 0 18px rgba(255, 215, 0, 0.25);
+        }
+
+        .hero-badge-year {
+            font-size: 0.7rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #ffd700, #f5af19);
+            color: #1a1200;
+            box-shadow: 0 0 12px rgba(255, 215, 0, 0.55);
+            text-transform: uppercase;
+        }
+
+        .sparkle-icon {
+            display: inline-block;
+            animation: twinkle 1.8s ease-in-out infinite;
+        }
+
+        .btn-master-lock {
+            background: rgba(255, 215, 0, 0.12);
+            border: 1px solid rgba(255, 215, 0, 0.45);
+            border-radius: 50%;
+            width: 34px;
+            height: 34px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+            cursor: pointer;
+            padding: 0;
+            transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+            color: var(--gold);
+        }
+        .btn-master-lock:hover {
+            transform: scale(1.12);
+            box-shadow: 0 0 14px rgba(255, 215, 0, 0.65);
+            background: rgba(255, 215, 0, 0.25);
+        }
+
+        .draw-controls { display: flex; gap: 10px; align-items: center; }
+
+        #drawInput {
+            width: 78px; height: 42px; font-size: 1.75rem; text-align: center;
+            border: 2px solid var(--gold); border-radius: 12px; font-weight: 900; outline: none;
+            color: #041d13;
+            background: linear-gradient(180deg, #ffffff 0%, #fff8d6 100%);
+            box-shadow: 0 0 14px rgba(255, 215, 0, 0.35), inset 0 2px 4px rgba(0,0,0,0.12);
+        }
+        #drawInput:disabled {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 215, 0, 0.25);
+            color: rgba(255, 255, 255, 0.45);
+            box-shadow: none;
+        }
+
+        .btn-draw-big {
+            height: 42px; padding: 0 20px; font-size: 0.92rem; cursor: pointer;
+            background: linear-gradient(135deg, #ffd700 0%, #ff9f00 50%, #ffd700 100%);
+            background-size: 200% auto;
+            color: #1d1200; border: 1px solid #fff3b0; border-radius: 12px; font-weight: 900;
+            letter-spacing: 0.6px;
+            box-shadow: 0 4px 16px rgba(255, 193, 7, 0.45);
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+        .btn-draw-big:hover:not(:disabled) {
+            transform: translateY(-1px) scale(1.03);
+            box-shadow: 0 6px 22px rgba(255, 215, 0, 0.75);
+        }
+        .btn-draw-big:disabled {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.18);
+            color: rgba(255, 255, 255, 0.4);
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        .drawn-history {
+            margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; min-height: 36px;
+            align-items: center;
+        }
+
+        /* Bolas 3D brilhantes estilo sorteio oficial da Mega da Virada */
+        .drawn-ball-history {
+            width: 36px; height: 36px;
+            background: radial-gradient(circle at 30% 28%, #ffffff 0%, #ffe875 28%, #f5b301 65%, #9c6500 100%);
+            color: #161000;
+            border: 2px solid #fff5b8;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 900; font-size: 1rem; cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55), 0 0 14px rgba(255, 215, 0, 0.55);
+            animation: ballPop 0.35s ease-out;
+            transition: transform 0.15s, background 0.15s, color 0.15s;
+        }
+        .drawn-ball-history.admin-removable:hover {
+            background: radial-gradient(circle at 30% 28%, #ff9f9f 0%, #e74c3c 55%, #7b1414 100%);
+            color: white;
+            border-color: #ffd1d1;
+            transform: scale(1.12);
+        }
+
+        .drawn-empty-hint {
+            font-size: 0.76rem;
+            color: rgba(255, 243, 176, 0.72);
+            letter-spacing: 0.5px;
+        }
+
+        /* --- ABAS --- */
+        .tabs-wrapper {
+            background: rgba(5, 26, 18, 0.96);
+            display: flex; align-items: center;
+            border-bottom: 2px solid rgba(255, 215, 0, 0.35);
+            flex-shrink: 0;
+        }
+        .tabs-container {
+            flex-grow: 1; display: flex; gap: 6px; padding: 6px 8px 0 8px;
+            overflow-x: auto; scrollbar-width: none;
+        }
+        .tabs-container::-webkit-scrollbar { display: none; }
+
+        .tab-btn {
+            padding: 10px 15px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-bottom: none;
+            border-radius: 10px 10px 0 0;
+            cursor: pointer; font-weight: 700; color: #b7d7c8; font-size: 0.9rem; white-space: nowrap;
+            display: flex; align-items: center; gap: 6px; flex-shrink: 0;
+            transition: opacity 0.15s, box-shadow 0.15s, background 0.15s, color 0.15s;
+        }
+        .tab-btn:hover {
+            background: rgba(255, 215, 0, 0.14);
+            color: var(--gold-light);
+        }
+        .tab-btn.active {
+            background: linear-gradient(180deg, #165e41 0%, #0c3b28 100%);
+            color: var(--gold-light);
+            border-color: var(--gold);
+            border-bottom: 3px solid var(--gold);
+            padding-bottom: 7px;
+            box-shadow: 0 -2px 14px rgba(255, 215, 0, 0.25);
+        }
+        .tab-btn.geral-tab.active {
+            background: linear-gradient(180deg, #3c2f05 0%, #1c1602 100%);
+            color: var(--gold);
+            border-color: var(--gold);
+            border-bottom-color: var(--gold);
+        }
+        .tab-btn.dragging { opacity: 0.45; }
+        .tab-btn.drag-over { box-shadow: inset 3px 0 0 var(--gold); }
+        .lock-icon { font-size: 0.85em; margin-right: 2px; }
+
+        .tab-actions { display: flex; align-items: center; gap: 3px; margin-left: 4px; }
+        .tab-actions button {
+            background: none; border: none; cursor: pointer; font-size: 0.95rem; padding: 0 3px;
+            color: var(--gold-light); line-height: 1;
+        }
+        .tab-actions button:disabled { opacity: 0.25; cursor: not-allowed; }
+        .tab-actions .btn-move-tab {
+            font-size: 0.75rem; padding: 3px 5px;
+            background: rgba(255, 215, 0, 0.18);
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            border-radius: 4px;
+            color: var(--gold);
+        }
+        .btn-new-tab {
+            padding: 0 16px;
+            background: linear-gradient(135deg, #209869, #00c853);
+            color: white; border: none; border-left: 1px solid rgba(255, 215, 0, 0.35);
+            font-size: 1.5rem; font-weight: bold; height: 100%; min-height: 42px; cursor: pointer;
+            box-shadow: inset 0 0 12px rgba(255, 215, 0, 0.2);
+        }
+
+        /* --- FERRAMENTAS --- */
+        .tools-bar {
+            background: rgba(7, 30, 22, 0.94);
+            backdrop-filter: blur(8px);
+            padding: 8px 12px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.25);
+            display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; flex-wrap: wrap; gap: 8px; min-height: 52px;
+        }
+        .add-group {
+            display: flex; align-items: center; gap: 4px;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            padding: 4px 8px; border-radius: 30px;
+        }
+        .add-group input {
+            width: 38px; padding: 6px 0; text-align: center;
+            border: 1px solid rgba(255, 215, 0, 0.45);
+            border-radius: 8px; font-weight: 800; font-size: 0.95rem;
+            background: #062117; color: var(--gold-light); outline: none;
+        }
+        .add-group input:focus {
+            border-color: var(--sena);
+            box-shadow: 0 0 8px rgba(0, 255, 136, 0.45);
+        }
+        .btn-add {
+            background: linear-gradient(135deg, #209869, #00e676);
+            color: #032013; border: 1px solid #9cffcb; padding: 7px 15px; border-radius: 20px; font-weight: 900; font-size: 0.95rem; cursor: pointer;
+            box-shadow: 0 0 12px rgba(0, 230, 118, 0.35);
+        }
+        .sort-group { display: flex; gap: 6px; align-items: center; }
+
+        .btn-sort, .btn-import, .btn-select-mode, .btn-delete-bulk {
+            padding: 7px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 800; border: 1px solid transparent; color: white; cursor: pointer;
+            transition: transform 0.12s, box-shadow 0.15s;
+        }
+        .btn-sort {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 215, 0, 0.3);
+            color: #d6ede2;
+        }
+        .btn-sort.active {
+            background: linear-gradient(135deg, #ffd700, #e6a100);
+            color: #1b1200;
+            border-color: #fff3b0;
+            box-shadow: 0 0 12px rgba(255, 215, 0, 0.45);
+        }
+        .btn-import {
+            background: linear-gradient(135deg, #0097e6, #00d2d3);
+            color: #021c29;
+            border-color: #8ceeff;
+        }
+        .btn-select-mode {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+        .btn-select-mode.active {
+            background: linear-gradient(135deg, #ffd700, #ff9f00);
+            color: #1d1200;
+        }
+        .btn-delete-bulk {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            border-color: #ff9f9f;
+            box-shadow: 0 0 12px rgba(231, 76, 60, 0.45);
+        }
+        .tools-hidden { display: none !important; }
+
+        /* --- GRADE DE BILHETES MEGA DA VIRADA --- */
+        .main-content {
+            flex-grow: 1; padding: 12px; padding-bottom: 100px; overflow-y: auto;
+            background: transparent;
+            -webkit-overflow-scrolling: touch;
+        }
+        .grid-container {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 10px; max-width: 1800px; margin: 0 auto;
+        }
+
+        .game-card {
+            background: linear-gradient(160deg, rgba(13, 48, 34, 0.92) 0%, rgba(7, 27, 20, 0.95) 100%);
+            border-radius: 12px; padding: 10px 8px;
+            border: 1px solid rgba(255, 215, 0, 0.25);
+            border-top: 4px solid rgba(32, 152, 105, 0.9);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+            display: flex; flex-direction: column; gap: 6px; position: relative;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+        .game-card:hover {
+            border-color: rgba(255, 215, 0, 0.55);
+            transform: translateY(-2px);
+        }
+        .game-card.selectable-card { cursor: pointer; }
+        .game-card.selected-card {
+            border-color: #00d2d3;
+            background: linear-gradient(160deg, rgba(0, 92, 112, 0.92) 0%, rgba(4, 46, 56, 0.95) 100%);
+            transform: scale(0.98);
+            box-shadow: 0 0 0 2px #00d2d3, 0 0 16px rgba(0, 210, 211, 0.45);
+        }
+
+        /* Premiações exageradas! */
+        .game-card.win-4 {
+            border: 1px solid var(--gold);
+            border-top: 5px solid var(--gold);
+            background: linear-gradient(160deg, rgba(64, 49, 5, 0.95) 0%, rgba(28, 22, 4, 0.96) 100%);
+            animation: pulseGlow 2.4s ease-in-out infinite;
+        }
+        .game-card.win-5 {
+            border: 1px solid #ffae00;
+            border-top: 5px solid var(--quina);
+            background: linear-gradient(160deg, rgba(84, 38, 4, 0.96) 0%, rgba(36, 15, 2, 0.97) 100%);
+            box-shadow: 0 0 20px rgba(255, 123, 0, 0.65), 0 0 36px rgba(255, 215, 0, 0.35);
+        }
+        .game-card.win-6 {
+            border: 2px solid var(--gold);
+            border-top: 6px solid var(--sena);
+            background: linear-gradient(145deg, #0b5c36 0%, #1d4d16 45%, #5c4300 100%);
+            z-index: 10;
+            animation: senaJackpot 1.5s ease-in-out infinite;
+        }
+
+        .card-header {
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.16);
+            padding-bottom: 5px; margin-bottom: 2px; min-height: 32px;
+        }
+        .order-control { display: flex; align-items: center; gap: 4px; }
+        .hash-symbol { font-size: 0.9rem; color: var(--gold); font-weight: bold; }
+        .input-pos {
+            width: 55px; text-align: center;
+            border: 1px solid rgba(255, 215, 0, 0.4); border-radius: 6px;
+            font-size: 0.95rem; font-weight: 800; color: var(--gold-light);
+            background: rgba(0, 0, 0, 0.35); padding: 2px; height: 26px;
+        }
+        .input-pos:disabled { background: transparent; color: #b7d7c8; border: none; }
+        .select-checkbox { width: 20px; height: 20px; accent-color: var(--gold); pointer-events: none; }
+        .bolao-badge {
+            font-size: 0.65rem;
+            background: rgba(255, 215, 0, 0.16);
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            padding: 2px 7px; border-radius: 999px; color: var(--gold-light);
+            font-weight: 800; max-width: 90px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .bolao-badge.orphan { background: rgba(241, 196, 15, 0.2); color: #ffd700; border-color: #f1c40f; }
+
+        .card-body { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; justify-items: center; padding: 2px 0; }
+
+        /* Bolinhas 3D dos jogos */
+        .ball-micro {
+            width: 31px; height: 31px;
+            background: radial-gradient(circle at 30% 25%, #2b5946 0%, #133426 60%, #071912 100%);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.9rem; font-weight: 800; color: #d9efe4;
+            border: 1px solid rgba(255, 215, 0, 0.28);
+            box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.15), 0 2px 4px rgba(0, 0, 0, 0.45);
+        }
+        .ball-micro.hit {
+            background: radial-gradient(circle at 30% 25%, #ffffff 0%, #6bffb8 25%, #00c853 62%, #006b2e 100%);
+            color: #022011;
+            border: 2px solid #ffd700;
+            box-shadow: 0 0 12px rgba(0, 255, 136, 0.75), 0 0 8px rgba(255, 215, 0, 0.7);
+            font-weight: 900;
+            transform: scale(1.08);
+        }
+
+        .status-footer {
+            text-align: center; font-size: 0.72rem; font-weight: 900;
+            color: rgba(214, 237, 226, 0.65); min-height: 16px;
+            text-transform: uppercase; letter-spacing: 0.6px; margin-top: 2px;
+        }
+        .status-footer.active {
+            color: var(--gold);
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.75);
+        }
+
+        .sorting-mode-hits:not(.selection-mode) .order-control { display: none; }
+        .sorting-mode-hits:not(.selection-mode) .card-header::before {
+            content: "🏆 #" attr(data-rank);
+            font-size: 0.8rem; color: var(--gold-light); font-weight: 800;
+        }
+
+        /* --- TELA DE BLOQUEIO / STATUS --- */
+        .locked-screen {
+            grid-column: 1/-1; text-align: center; padding: 40px 20px;
+            background: linear-gradient(160deg, rgba(11, 40, 29, 0.92), rgba(5, 20, 14, 0.95));
+            border-radius: 14px;
+            border: 1px dashed rgba(255, 215, 0, 0.5);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+            color: var(--gold-light);
+        }
+        .locked-icon { font-size: 3rem; margin-bottom: 10px; display: block; }
+        .btn-unlock {
+            background: linear-gradient(135deg, #ffd700, #f5af19);
+            color: #1c1200; border: 1px solid #fff3b0;
+            padding: 10px 24px; border-radius: 24px; font-weight: 900; cursor: pointer; margin-top: 15px;
+            box-shadow: 0 4px 16px rgba(255, 215, 0, 0.45);
+        }
+
+        /* --- MODAIS --- */
+        .modal-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(2, 10, 7, 0.78); backdrop-filter: blur(4px);
+            z-index: 2000; align-items: center; justify-content: center; padding: 16px;
+        }
+        .modal-overlay.open { display: flex; }
+        .modal-content {
+            background: linear-gradient(160deg, #0c3525 0%, #061c14 100%);
+            color: #f2fbf6;
+            padding: 20px; border-radius: 14px; width: 100%; max-width: 480px;
+            border: 1px solid rgba(255, 215, 0, 0.55);
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.7), 0 0 24px rgba(255, 215, 0, 0.22);
+            display: flex; flex-direction: column; gap: 10px;
+        }
+        .modal-title { font-weight: 900; font-size: 1.15rem; color: var(--gold); }
+        .modal-subtitle { font-size: 0.85rem; color: #cce6d8; white-space: pre-line; }
+        .modal-textarea {
+            width: 100%; height: 150px; padding: 10px;
+            border: 1px solid rgba(255, 215, 0, 0.4); border-radius: 8px;
+            font-family: monospace; resize: vertical;
+            background: #04150e; color: var(--gold-light);
+        }
+        .modal-input {
+            width: 100%; padding: 10px 12px;
+            border: 1px solid rgba(255, 215, 0, 0.45); border-radius: 8px;
+            font-size: 1rem; outline: none;
+            background: #04150e; color: var(--gold-light);
+        }
+        .modal-input:focus { border-color: var(--sena); box-shadow: 0 0 10px rgba(0, 255, 136, 0.35); }
+        .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+        .btn-modal-cancel {
+            background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 8px 15px; border-radius: 8px; font-weight: bold; cursor: pointer; color: #eaf7f0;
+        }
+        .btn-modal-confirm {
+            background: linear-gradient(135deg, #ffd700, #f5af19);
+            border: 1px solid #fff3b0; padding: 8px 16px; border-radius: 8px;
+            color: #1c1200; font-weight: 900; cursor: pointer;
+        }
+        .btn-modal-danger {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            border: 1px solid #ff9f9f; padding: 8px 16px; border-radius: 8px;
+            color: white; font-weight: 900; cursor: pointer;
+        }
+
+        /* --- TOAST --- */
+        .toast {
+            position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(80px);
+            background: linear-gradient(135deg, #0b3324, #051c14);
+            color: var(--gold-light);
+            border: 1px solid rgba(255, 215, 0, 0.6);
+            padding: 10px 18px; border-radius: 24px;
+            font-size: 0.88rem; font-weight: 700;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55), 0 0 14px rgba(255, 215, 0, 0.3);
+            z-index: 3000; opacity: 0; pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            max-width: 90vw; text-align: center;
+        }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+        .toast.error { background: linear-gradient(135deg, #b3281d, #7c140d); color: #fff; border-color: #ff9f9f; }
+        .toast.success { background: linear-gradient(135deg, #167a52, #0b4a31); color: #fff6c2; border-color: #ffd700; }
+
+        @media (max-width: 600px) {
+            .hero-title { font-size: 0.78rem; letter-spacing: 1px; }
+            .hero-badge-year { display: none; }
+            .tools-bar { justify-content: center; padding: 10px 6px; }
+            .add-group { width: 100%; justify-content: center; margin-bottom: 5px; }
+            .add-group input { width: 13.5%; margin: 0 1px; }
+            .sort-group { width: 100%; justify-content: center; flex-wrap: wrap; }
+            .grid-container { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+            .ball-micro { width: 27px; height: 27px; font-size: 0.82rem; }
+            .drawn-ball-history { width: 32px; height: 32px; font-size: 0.9rem; }
+        }
+
+        #loading-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 3px; background: transparent; z-index: 250; pointer-events: none; }
+        .bar {
+            width: 0; height: 100%;
+            background: linear-gradient(90deg, #ffd700, #00ff88, #ffd700);
+            transition: width 0.3s;
+            box-shadow: 0 0 10px #ffd700;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+    <div id="loading-overlay"><div class="bar" id="load-bar"></div></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- Modal Importação -->
+    <div id="importModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-title">📂 Importar Jogos • Mega da Virada (6 Dezenas)</div>
+            <div class="modal-subtitle">Cole os jogos abaixo: exatamente 6 dezenas únicas de 01 a 60 por linha (ex: 04 08 15 22 38 47).</div>
+            <textarea id="importText" class="modal-textarea" placeholder="04 08 09 10 38 47&#10;02 07 10 24 27 59"></textarea>
+            <div class="modal-actions">
+                <button id="btn-import-cancel" class="btn-modal-cancel" type="button">Cancelar</button>
+                <button id="btn-import-confirm" class="btn-modal-confirm" type="button">Importar 🍀</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Diálogo (Prompt / Confirm) -->
+    <div id="dialogModal" class="modal-overlay">
+        <div class="modal-content">
+            <div id="dialogTitle" class="modal-title"></div>
+            <div id="dialogMessage" class="modal-subtitle"></div>
+            <input id="dialogInput" class="modal-input tools-hidden" type="text" autocomplete="off">
+            <div class="modal-actions">
+                <button id="btn-dialog-cancel" class="btn-modal-cancel" type="button">Cancelar</button>
+                <button id="btn-dialog-confirm" class="btn-modal-confirm" type="button">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-draw-section">
+        <div class="hero-header-row">
+            <button id="btn-master-lock" class="btn-master-lock" type="button" title="Modo Administrador">🔒</button>
+            <div class="hero-title"><span class="sparkle-icon">🎆</span> MEGA DA VIRADA • SORTEIO AO VIVO <span class="sparkle-icon">🥂</span></div>
+            <span class="hero-badge-year">✨ ANO NOVO 🍀</span>
+        </div>
+        <div class="draw-controls">
+            <input type="number" id="drawInput" placeholder="00" min="1" max="60" disabled>
+            <button id="btn-confirm-draw" class="btn-draw-big" type="button" disabled>OK 🎆</button>
+        </div>
+        <div id="drawn-history" class="drawn-history"></div>
+    </div>
+
+    <div class="tabs-wrapper">
+        <div class="tabs-container" id="tabs-list"></div>
+        <button id="btn-add-tab" class="btn-new-tab tools-hidden" type="button" title="Novo Bolão">+</button>
+    </div>
+
+    <div class="tools-bar">
+        <div id="tool-add" class="add-group tools-hidden">
+            <input type="number" id="n1" placeholder="." min="1" max="60">
+            <input type="number" id="n2" placeholder="." min="1" max="60">
+            <input type="number" id="n3" placeholder="." min="1" max="60">
+            <input type="number" id="n4" placeholder="." min="1" max="60">
+            <input type="number" id="n5" placeholder="." min="1" max="60">
+            <input type="number" id="n6" placeholder="." min="1" max="60">
+            <button id="btn-add-game" class="btn-add" type="button">+</button>
+        </div>
+
+        <div class="sort-group">
+            <button id="tool-delete-bulk" class="btn-delete-bulk tools-hidden" type="button">Excluir (0)</button>
+            <button id="tool-import" class="btn-import tools-hidden" type="button">📂 Importar</button>
+            <button id="tool-select" class="btn-select-mode tools-hidden" type="button">Selecionar</button>
+            <button id="tool-sort-manual" class="btn-sort" type="button">🔢 Ordem</button>
+            <button id="btn-sort-hits" class="btn-sort active" type="button">🏆 Acertos</button>
+        </div>
+    </div>
+
+    <div class="main-content" id="main-content">
+        <div id="games-grid" class="grid-container sorting-mode-hits">
+            <div style="text-align:center; grid-column: 1/-1; color: #ffe89e; margin-top: 20px;">🎆 Carregando jogos da Mega da Virada...</div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+        import {
+            getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot,
+            setDoc, updateDoc, arrayUnion, arrayRemove, writeBatch, query, where, orderBy
+        } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+        // --- SHOW DE FOGOS DE ANO NOVO & MEGA DA VIRADA ---
+        const fwCanvas = document.getElementById('fireworks-canvas');
+        const fwCtx = fwCanvas ? fwCanvas.getContext('2d') : null;
+        let fwParticles = [];
+        let fwSparkles = [];
+        let fwRafId = null;
+
+        function resizeFireworksCanvas() {
+            if (!fwCanvas) return;
+            fwCanvas.width = window.innerWidth;
+            fwCanvas.height = window.innerHeight;
+            fwSparkles = Array.from({ length: 42 }, () => ({
+                x: Math.random() * fwCanvas.width,
+                y: Math.random() * fwCanvas.height,
+                r: Math.random() * 1.8 + 0.6,
+                vy: Math.random() * 0.45 + 0.15,
+                alpha: Math.random() * 0.7 + 0.25,
+                color: Math.random() > 0.35 ? '#ffd700' : '#00ff88'
+            }));
+        }
+
+        function launchFireworkBurst(x, y, power = 1) {
+            if (!fwCanvas) return;
+            const palette = ['#ffd700', '#fff6c2', '#00ff88', '#209869', '#ff9f00', '#ffffff'];
+            const count = Math.round(34 * power);
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+                const speed = (Math.random() * 3.8 + 1.4) * power;
+                fwParticles.push({
+                    x,
+                    y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    life: 1,
+                    decay: Math.random() * 0.016 + 0.012,
+                    size: Math.random() * 2.6 + 1.2,
+                    color: palette[Math.floor(Math.random() * palette.length)]
+                });
+            }
+        }
+
+        function triggerCelebration(intensity = 1) {
+            if (!fwCanvas) return;
+            const bursts = intensity >= 2 ? 6 : 3;
+            for (let i = 0; i < bursts; i++) {
+                setTimeout(() => {
+                    const bx = fwCanvas.width * (0.15 + Math.random() * 0.7);
+                    const by = fwCanvas.height * (0.1 + Math.random() * 0.4);
+                    launchFireworkBurst(bx, by, intensity >= 2 ? 1.4 : 1.05);
+                }, i * 160);
+            }
+        }
+
+        function animateFireworks() {
+            if (!fwCtx || !fwCanvas) return;
+            fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+
+            // Brilhos dourados e esmeralda caindo suavemente
+            fwSparkles.forEach((s) => {
+                s.y += s.vy;
+                if (s.y > fwCanvas.height) {
+                    s.y = -4;
+                    s.x = Math.random() * fwCanvas.width;
+                }
+                fwCtx.globalAlpha = s.alpha;
+                fwCtx.fillStyle = s.color;
+                fwCtx.beginPath();
+                fwCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                fwCtx.fill();
+            });
+
+            // Fogos ocasionais no fundo
+            if (Math.random() < 0.018 && fwParticles.length < 180) {
+                launchFireworkBurst(
+                    fwCanvas.width * (0.1 + Math.random() * 0.8),
+                    fwCanvas.height * (0.08 + Math.random() * 0.38),
+                    0.95
+                );
+            }
+
+            // Partículas dos fogos
+            for (let i = fwParticles.length - 1; i >= 0; i--) {
+                const p = fwParticles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.045;
+                p.vx *= 0.985;
+                p.life -= p.decay;
+
+                if (p.life <= 0) {
+                    fwParticles.splice(i, 1);
+                    continue;
+                }
+
+                fwCtx.globalAlpha = p.life;
+                fwCtx.fillStyle = p.color;
+                fwCtx.beginPath();
+                fwCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                fwCtx.fill();
+            }
+
+            fwCtx.globalAlpha = 1;
+            fwRafId = requestAnimationFrame(animateFireworks);
+        }
+
+        resizeFireworksCanvas();
+        window.addEventListener('resize', resizeFireworksCanvas);
+        if (fwRafId) cancelAnimationFrame(fwRafId);
+        animateFireworks();
+        setTimeout(() => triggerCelebration(1), 350);
+
+        // --- FIREBASE CONFIG ---
+        const firebaseConfig = {
+            apiKey: "AIzaSyBeWbwfU6f4P8LLJ4KZ5NeAlJ5BFgpZQHE",
+            authDomain: "megadavirada-f9494.firebaseapp.com",
+            projectId: "megadavirada-f9494",
+            storageBucket: "megadavirada-f9494.firebasestorage.app",
+            messagingSenderId: "966830546690",
+            appId: "1:966830546690:web:3651adc3a2b54a42ccac1b"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const drawDocRef = doc(db, "config", "sorteio_atual");
+        const tabOrderDocRef = doc(db, "config", "abas_ordem");
+
+        // SENHAS E CONFIG
+        const MASTER_PASSWORD = '121212adm';
+        const TAB_PASSWORDS = {
+            'TAB_GERAL': '121212',
+            'Contabilidade': '121212',
+            'Trabalho': '0000'
+        };
+
+        const TAB_GERAL = 'TAB_GERAL';
+        const SESSION_UNLOCKED_KEY = 'mega_virada_unlocked_tabs';
+        const SESSION_ADMIN_KEY = 'mega_virada_admin_mode';
+
+        function loadUnlockedTabsFromSession() {
+            try {
+                const raw = sessionStorage.getItem(SESSION_UNLOCKED_KEY);
+                if (!raw) return new Set();
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) ? new Set(parsed) : new Set();
+            } catch (e) {
+                return new Set();
+            }
+        }
+
+        function saveUnlockedTabsToSession() {
+            try {
+                sessionStorage.setItem(SESSION_UNLOCKED_KEY, JSON.stringify(Array.from(unlockedTabs)));
+            } catch (e) {
+                // Ignora se sessionStorage estiver indisponível
+            }
+        }
+
+        function loadAdminModeFromSession() {
+            try {
+                return sessionStorage.getItem(SESSION_ADMIN_KEY) === '1';
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function saveAdminModeToSession(active) {
+            try {
+                if (active) sessionStorage.setItem(SESSION_ADMIN_KEY, '1');
+                else sessionStorage.removeItem(SESSION_ADMIN_KEY);
+            } catch (e) {
+                // Ignora se sessionStorage estiver indisponível
+            }
+        }
+
+        let localTabs = [];
+        let tabOrder = [];
+        let tabsLoaded = false;
+        let tabOrderLoaded = false;
+        let currentTabId = null;
+        let localGames = [];
+        let localDrawnNumbers = [];
+        let currentSort = 'hits';
+        let gamesUnsubscribe = null;
+        let unlockedTabs = loadUnlockedTabsFromSession();
+        let isAdminMode = loadAdminModeFromSession();
+        let isSelectionMode = false;
+        let selectedGames = new Set();
+        let toastTimer = null;
+        let draggedTabId = null;
+
+        // --- UI HELPERS (TOAST, LOADING, DIALOG MODAL) ---
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast show ${type === 'error' ? 'error' : type === 'success' ? 'success' : ''}`;
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3200);
+        }
+
+        function setLoading(percent) {
+            const bar = document.getElementById('load-bar');
+            bar.style.width = `${percent}%`;
+            if (percent >= 100) {
+                setTimeout(() => { bar.style.width = '0%'; }, 350);
+            }
+        }
+
+        function openDialog({ title, message = '', showInput = false, inputType = 'text', defaultValue = '', placeholder = '', confirmText = 'Confirmar', danger = false }) {
+            return new Promise((resolve) => {
+                const overlay = document.getElementById('dialogModal');
+                const titleEl = document.getElementById('dialogTitle');
+                const msgEl = document.getElementById('dialogMessage');
+                const inputEl = document.getElementById('dialogInput');
+                const cancelBtn = document.getElementById('btn-dialog-cancel');
+                const confirmBtn = document.getElementById('btn-dialog-confirm');
+
+                titleEl.textContent = title;
+                msgEl.textContent = message;
+                msgEl.classList.toggle('tools-hidden', !message);
+
+                inputEl.type = inputType;
+                inputEl.value = defaultValue;
+                inputEl.placeholder = placeholder;
+                inputEl.classList.toggle('tools-hidden', !showInput);
+
+                confirmBtn.textContent = confirmText;
+                confirmBtn.className = danger ? 'btn-modal-danger' : 'btn-modal-confirm';
+
+                overlay.classList.add('open');
+
+                const cleanup = (result) => {
+                    overlay.classList.remove('open');
+                    cancelBtn.removeEventListener('click', onCancel);
+                    confirmBtn.removeEventListener('click', onConfirm);
+                    inputEl.removeEventListener('keydown', onKeyDown);
+                    overlay.removeEventListener('click', onBackdrop);
+                    resolve(result);
+                };
+
+                const onCancel = () => cleanup(showInput ? null : false);
+                const onConfirm = () => cleanup(showInput ? inputEl.value : true);
+                const onKeyDown = (e) => {
+                    if (e.key === 'Enter') onConfirm();
+                    if (e.key === 'Escape') onCancel();
+                };
+                const onBackdrop = (e) => {
+                    if (e.target === overlay) onCancel();
+                };
+
+                cancelBtn.addEventListener('click', onCancel);
+                confirmBtn.addEventListener('click', onConfirm);
+                inputEl.addEventListener('keydown', onKeyDown);
+                overlay.addEventListener('click', onBackdrop);
+
+                if (showInput) {
+                    setTimeout(() => { inputEl.focus(); inputEl.select(); }, 30);
+                } else {
+                    setTimeout(() => confirmBtn.focus(), 30);
+                }
+            });
+        }
+
+        // --- ORDENAÇÃO UNIFICADA DE ABAS (INCLUINDO GERAL) ---
+        function getOrderedTabs() {
+            const allItems = [
+                { id: TAB_GERAL, name: 'Geral', isGeral: true },
+                ...localTabs.map((t) => ({ id: t.id, name: t.name, isGeral: false }))
+            ];
+
+            if (!Array.isArray(tabOrder) || tabOrder.length === 0) {
+                return allItems;
+            }
+
+            const orderIndex = new Map();
+            tabOrder.forEach((id, idx) => orderIndex.set(id, idx));
+
+            return allItems.sort((a, b) => {
+                const idxA = orderIndex.has(a.id) ? orderIndex.get(a.id) : Number.MAX_SAFE_INTEGER;
+                const idxB = orderIndex.has(b.id) ? orderIndex.get(b.id) : Number.MAX_SAFE_INTEGER;
+                return idxA - idxB;
+            });
+        }
+
+        function ensureInitialTabSelected() {
+            if (!tabsLoaded || !tabOrderLoaded) return;
+            const ordered = getOrderedTabs();
+            if (ordered.length === 0) return;
+
+            if (!currentTabId || !ordered.some(t => t.id === currentTabId)) {
+                selectTab(ordered[0].id);
+            }
+        }
+
+        async function saveTabOrder(newOrderIds) {
+            tabOrder = newOrderIds;
+            renderTabs();
+            try {
+                setLoading(50);
+                await setDoc(tabOrderDocRef, { order: newOrderIds }, { merge: true });
+                setLoading(100);
+            } catch (e) {
+                setLoading(100);
+                console.error(e);
+                showToast('Erro ao salvar a ordem das abas.', 'error');
+            }
+        }
+
+        async function moveTabByDirection(tabId, delta) {
+            if (!isAdminMode) return;
+            const orderedIds = getOrderedTabs().map(t => t.id);
+            const currentIndex = orderedIds.indexOf(tabId);
+            const targetIndex = currentIndex + delta;
+
+            if (currentIndex === -1 || targetIndex < 0 || targetIndex >= orderedIds.length) return;
+
+            const updated = [...orderedIds];
+            const [moved] = updated.splice(currentIndex, 1);
+            updated.splice(targetIndex, 0, moved);
+
+            await saveTabOrder(updated);
+        }
+
+        async function moveTabToTarget(sourceId, targetId) {
+            if (!isAdminMode || !sourceId || !targetId || sourceId === targetId) return;
+            const orderedIds = getOrderedTabs().map(t => t.id);
+            const fromIndex = orderedIds.indexOf(sourceId);
+            const toIndex = orderedIds.indexOf(targetId);
+
+            if (fromIndex === -1 || toIndex === -1) return;
+
+            const updated = [...orderedIds];
+            const [moved] = updated.splice(fromIndex, 1);
+            updated.splice(toIndex, 0, moved);
+
+            await saveTabOrder(updated);
+        }
+
+        // --- SISTEMA ADMIN ---
+        async function toggleMasterLock() {
+            if (isAdminMode) {
+                isAdminMode = false;
+                saveAdminModeToSession(false);
+                isSelectionMode = false;
+                selectedGames.clear();
+                updateUIState();
+                showToast('Modo administrador bloqueado.');
+            } else {
+                const pass = await openDialog({
+                    title: '🔒 Modo Administrador',
+                    message: 'Digite a senha mestra para liberar edições e o sorteio ao vivo:',
+                    showInput: true,
+                    inputType: 'password',
+                    placeholder: 'Senha mestra',
+                    confirmText: 'Desbloquear'
+                });
+                if (pass === null) return;
+                if (pass === MASTER_PASSWORD) {
+                    isAdminMode = true;
+                    saveAdminModeToSession(true);
+                    isSelectionMode = false;
+                    selectedGames.clear();
+                    updateUIState();
+                    triggerCelebration(1);
+                    showToast('🥂 Modo administrador ativado!', 'success');
+                } else {
+                    showToast('Senha incorreta!', 'error');
+                }
+            }
+        }
+
+        function updateUIState() {
+            const lockBtn = document.getElementById('btn-master-lock');
+            lockBtn.innerText = isAdminMode ? '🔓' : '🔒';
+            lockBtn.style.color = isAdminMode ? '#00ff88' : '#ffd700';
+            document.getElementById('drawInput').disabled = !isAdminMode;
+            document.getElementById('btn-confirm-draw').disabled = !isAdminMode;
+            updateToolsVisibility();
+            renderDrawHistory();
+            renderTabs();
+            renderGames();
+        }
+
+        // --- SORTEIO AO VIVO ---
+        function renderDrawHistory() {
+            const container = document.getElementById('drawn-history');
+            container.innerHTML = '';
+
+            if (localDrawnNumbers.length === 0) {
+                const hint = document.createElement('span');
+                hint.className = 'drawn-empty-hint';
+                hint.textContent = '✨ Aguardando as dezenas da Virada... 🍀';
+                container.appendChild(hint);
+                return;
+            }
+
+            const sorted = [...localDrawnNumbers].sort((a, b) => a - b);
+            sorted.forEach((num) => {
+                const ball = document.createElement('div');
+                ball.className = `drawn-ball-history ${isAdminMode ? 'admin-removable' : ''}`;
+                ball.textContent = num < 10 ? '0' + num : String(num);
+                if (isAdminMode) {
+                    ball.title = 'Clique para remover este número';
+                    ball.addEventListener('click', () => removeDrawnNumber(num));
+                }
+                container.appendChild(ball);
+            });
+        }
+
+        async function addDrawnNumber() {
+            if (!isAdminMode) return;
+            const input = document.getElementById('drawInput');
+            const val = parseInt(input.value, 10);
+
+            if (isNaN(val) || val < 1 || val > 60) {
+                showToast('Digite um número válido entre 01 e 60.', 'error');
+                return;
+            }
+            if (localDrawnNumbers.includes(val)) {
+                showToast(`O número ${val < 10 ? '0' + val : val} já foi sorteado.`, 'error');
+                input.value = '';
+                input.focus();
+                return;
+            }
+
+            try {
+                setLoading(50);
+                await setDoc(drawDocRef, { numeros: arrayUnion(val) }, { merge: true });
+                input.value = '';
+                input.focus();
+                setLoading(100);
+                triggerCelebration(2);
+            } catch (e) {
+                setLoading(100);
+                console.error(e);
+                showToast('Erro ao salvar número no Firebase.', 'error');
+            }
+        }
+
+        async function removeDrawnNumber(num) {
+            if (!isAdminMode) return;
+            const label = num < 10 ? '0' + num : String(num);
+            const ok = await openDialog({
+                title: 'Remover número sorteado',
+                message: `Deseja remover o número ${label} do sorteio atual?`,
+                confirmText: 'Remover',
+                danger: true
+            });
+            if (!ok) return;
+
+            try {
+                setLoading(50);
+                await updateDoc(drawDocRef, { numeros: arrayRemove(num) });
+                setLoading(100);
+            } catch (e) {
+                setLoading(100);
+                console.error(e);
+                showToast('Erro ao remover número.', 'error');
+            }
+        }
+
+        // --- ABAS / BOLÕES ---
+        async function attemptSelectTab(tabId) {
+            if (isAdminMode) {
+                selectTab(tabId);
+                return;
+            }
+
+            const tabObj = localTabs.find(t => t.id === tabId);
+            const passwordKey = (tabId === TAB_GERAL) ? 'TAB_GERAL' : tabObj?.name;
+
+            if (passwordKey && TAB_PASSWORDS[passwordKey] && !unlockedTabs.has(tabId)) {
+                const label = passwordKey === 'TAB_GERAL' ? 'Geral' : passwordKey;
+                const input = await openDialog({
+                    title: `🔒 Protegido: ${label}`,
+                    message: 'Digite a senha para visualizar os jogos desta aba:',
+                    showInput: true,
+                    inputType: 'password',
+                    placeholder: 'Senha',
+                    confirmText: 'Entrar'
+                });
+                if (input === null) return;
+
+                if (input === TAB_PASSWORDS[passwordKey]) {
+                    unlockedTabs.add(tabId);
+                    saveUnlockedTabsToSession();
+                    selectTab(tabId);
+                    showToast(`🍀 Aba ${label} desbloqueada!`, 'success');
+                } else {
+                    showToast('Senha incorreta!', 'error');
+                }
+            } else {
+                selectTab(tabId);
+            }
+        }
+
+        function selectTab(tabId) {
+            currentTabId = tabId;
+            isSelectionMode = false;
+            selectedGames.clear();
+            updateToolsVisibility();
+            renderTabs();
+
+            if (gamesUnsubscribe) {
+                gamesUnsubscribe();
+                gamesUnsubscribe = null;
+            }
+
+            // Força ordenação por acertos sempre que entrar na aba
+            setSort('hits');
+
+            const q = (tabId === TAB_GERAL)
+                ? query(collection(db, "jogos"))
+                : query(collection(db, "jogos"), where("bolaoId", "==", tabId));
+
+            gamesUnsubscribe = onSnapshot(q, (snapshot) => {
+                localGames = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                renderGames();
+            }, (error) => {
+                console.error('Erro ao carregar jogos:', error);
+                showToast('Erro ao carregar jogos do Firestore.', 'error');
+            });
+        }
+
+        async function createTab() {
+            if (!isAdminMode) return;
+            const name = await openDialog({
+                title: '🥂 Novo Bolão da Virada',
+                message: 'Informe o nome do novo bolão:',
+                showInput: true,
+                placeholder: 'Ex: Família, Amigos...',
+                confirmText: 'Criar'
+            });
+            if (!name || !name.trim()) return;
+
+            try {
+                setLoading(50);
+                const docRef = await addDoc(collection(db, "boloes"), {
+                    name: name.trim(),
+                    createdAt: Date.now()
+                });
+                unlockedTabs.add(docRef.id);
+                saveUnlockedTabsToSession();
+                const updatedOrder = [...getOrderedTabs().map(t => t.id), docRef.id];
+                await setDoc(tabOrderDocRef, { order: updatedOrder }, { merge: true });
+                selectTab(docRef.id);
+                setLoading(100);
+                showToast(`🍀 Bolão "${name.trim()}" criado!`, 'success');
+            } catch (e) {
+                setLoading(100);
+                console.error(e);
+                showToast('Erro ao criar bolão.', 'error');
+            }
+        }
+
+        async function renameTab(id, oldName) {
+            if (!isAdminMode) return;
+            const newName = await openDialog({
+                title: 'Renomear Bolão',
+                message: 'Digite o novo nome do bolão:',
+                showInput: true,
+                defaultValue: oldName,
+                confirmText: 'Salvar'
+            });
+            if (!newName || !newName.trim() || newName.trim() === oldName) return;
+
+            try {
+                setLoading(50);
+                await updateDoc(doc(db, "boloes", id), { name: newName.trim() });
+                setLoading(100);
+                showToast('Bolão renomeado!', 'success');
+            } catch (e) {
+                setLoading(100);
+                console.error(e);
+                showToast('Erro ao renomear bolão.', 'error');
+            }
+        }
+
+        async function deleteTab(id, name) {
+            if (!isAdminMode) return;
+            const ok = await openDialog({
+                title: 'Excluir Bolão',
+                message: `Tem certeza que deseja excluir a aba "${name}"?`,
+                confirmText: 'Excluir',
+                danger: true
+            });
+            if (!ok) return;
+
+            try {
+                setLoading(50);
+                await deleteDoc(doc(db, "boloes", id));
+                const updatedOrder = getOrderedTabs().map(t => t.id).filter(tabId => tabId !== id);
+                await setDoc(tabOrderDocRef, { order: updatedOrder }, { merge: true });
+                if (currentTabId === id && updatedOrder.length > 0) {
+                    selectTab(updatedOrder[0]);
+                }
+                setLoading(100);
+                showToast('Bolão excluído.', 'success');
+            } catch (e) {
+                setLoading(100);
+                console.error(e);
+                showToast('Erro ao excluir bolão.', 'error');
+            }
+        }
+
+        function renderTabs() {
+            const container = document.getElementById('tabs-list');
+            container.innerHTML = '';
+
+            const orderedTabs = getOrderedTabs();
+
+            orderedTabs.forEach((tab, index) => {
+                const isActive = tab.id === currentTabId;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `tab-btn ${tab.isGeral ? 'geral-tab' : ''} ${isActive ? 'active' : ''}`;
+                btn.dataset.tabId = tab.id;
+
+                if (isAdminMode) {
+                    btn.draggable = true;
+                    btn.addEventListener('dragstart', (e) => {
+                        draggedTabId = tab.id;
+                        btn.classList.add('dragging');
+                        e.dataTransfer.effectAllowed = 'move';
+                        e.dataTransfer.setData('text/plain', tab.id);
+                    });
+                    btn.addEventListener('dragend', () => {
+                        draggedTabId = null;
+                        btn.classList.remove('dragging');
+                        container.querySelectorAll('.drag-over').forEach(el => el.classList.remove('drag-over'));
+                    });
+                    btn.addEventListener('dragover', (e) => {
+                        e.preventDefault();
+                        if (draggedTabId && draggedTabId !== tab.id) {
+                            btn.classList.add('drag-over');
+                        }
+                    });
+                    btn.addEventListener('dragleave', () => {
+                        btn.classList.remove('drag-over');
+                    });
+                    btn.addEventListener('drop', (e) => {
+                        e.preventDefault();
+                        btn.classList.remove('drag-over');
+                        const sourceId = draggedTabId || e.dataTransfer.getData('text/plain');
+                        moveTabToTarget(sourceId, tab.id);
+                    });
+                }
+
+                const passwordKey = tab.isGeral ? 'TAB_GERAL' : tab.name;
+                const tabLocked = !isAdminMode && Boolean(TAB_PASSWORDS[passwordKey]) && !unlockedTabs.has(tab.id);
+
+                const labelSpan = document.createElement('span');
+                if (tab.isGeral) {
+                    const geralIcon = tabLocked ? '🔒' : '🍀';
+                    labelSpan.innerHTML = `<span class="lock-icon">${geralIcon}</span><span>Geral</span>`;
+                } else {
+                    labelSpan.textContent = (tabLocked ? '🔒 ' : '✨ ') + tab.name;
+                }
+
+                const openAction = () => {
+                    if (isActive && tabLocked) attemptSelectTab(tab.id);
+                    else selectTab(tab.id);
+                };
+
+                if (isActive && isAdminMode) {
+                    labelSpan.addEventListener('click', openAction);
+                    btn.appendChild(labelSpan);
+
+                    const actionsDiv = document.createElement('div');
+                    actionsDiv.className = 'tab-actions';
+
+                    const moveLeftBtn = document.createElement('button');
+                    moveLeftBtn.type = 'button';
+                    moveLeftBtn.className = 'btn-move-tab';
+                    moveLeftBtn.innerText = '◀';
+                    moveLeftBtn.title = 'Mover aba para a esquerda';
+                    moveLeftBtn.disabled = index === 0;
+                    moveLeftBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        moveTabByDirection(tab.id, -1);
+                    });
+
+                    const moveRightBtn = document.createElement('button');
+                    moveRightBtn.type = 'button';
+                    moveRightBtn.className = 'btn-move-tab';
+                    moveRightBtn.innerText = '▶';
+                    moveRightBtn.title = 'Mover aba para a direita';
+                    moveRightBtn.disabled = index === orderedTabs.length - 1;
+                    moveRightBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        moveTabByDirection(tab.id, 1);
+                    });
+
+                    actionsDiv.appendChild(moveLeftBtn);
+                    actionsDiv.appendChild(moveRightBtn);
+
+                    if (!tab.isGeral) {
+                        const editBtn = document.createElement('button');
+                        editBtn.type = 'button';
+                        editBtn.innerText = '✏️';
+                        editBtn.title = 'Renomear';
+                        editBtn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            renameTab(tab.id, tab.name);
+                        });
+
+                        const delBtn = document.createElement('button');
+                        delBtn.type = 'button';
+                        delBtn.innerText = '🗑️';
+                        delBtn.title = 'Excluir';
+                        delBtn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            deleteTab(tab.id, tab.name);
+                        });
+
+                        actionsDiv.appendChild(editBtn);
+                        actionsDiv.appendChild(delBtn);
+                    }
+
+                    btn.appendChild(actionsDiv);
+                } else {
+                    btn.appendChild(labelSpan);
+                    btn.addEventListener('click', openAction);
+                }
+
+                container.appendChild(btn);
+            });
+        }
+
+        // --- FERRAMENTAS E ORDENAÇÃO ---
+        function updateToolsVisibility() {
+            const isGeral = currentTabId === TAB_GERAL;
+
+            document.getElementById('btn-add-tab').classList.toggle('tools-hidden', !isAdminMode);
+            document.getElementById('tool-add').classList.toggle('tools-hidden', !isAdminMode || isGeral || isSelectionMode);
+            document.getElementById('tool-import').classList.toggle('tools-hidden', !isAdminMode || isGeral || isSelectionMode);
+
+            const selectBtn = document.getElementById('tool-select');
+            selectBtn.classList.toggle('tools-hidden', !isAdminMode || isGeral);
+            selectBtn.classList.toggle('active', isSelectionMode);
+            selectBtn.textContent = isSelectionMode ? 'Cancelar' : 'Selecionar';
+
+            const delBulkBtn = document.getElementById('tool-delete-bulk');
+            delBulkBtn.classList.toggle('tools-hidden', !isAdminMode || !isSelectionMode || selectedGames.size === 0);
+            delBulkBtn.textContent = `Excluir (${selectedGames.size})`;
+
+            const sortManualBtn = document.getElementById('tool-sort-manual');
+            sortManualBtn.classList.toggle('tools-hidden', isGeral);
+        }
+
+        function setSort(mode) {
+            currentSort = mode;
+            const manualBtn = document.getElementById('tool-sort-manual');
+            const hitsBtn = document.getElementById('btn-sort-hits');
+            manualBtn.classList.toggle('active', mode === 'manual');
+            hitsBtn.classList.toggle('active', mode === 'hits');
+            renderGames();
+        }
+
+        // --- JOGOS: RENDER, ADICIONAR, ORDENAR, SELECIONAR, EXCLUIR ---
+        function renderGames() {
+            const grid = document.getElementById('games-grid');
+            grid.innerHTML = '';
+
+            const isGeral = currentTabId === TAB_GERAL;
+            const passwordKey = isGeral ? 'TAB_GERAL' : localTabs.find(t => t.id === currentTabId)?.name;
+            const isLocked = !isAdminMode && passwordKey && TAB_PASSWORDS[passwordKey] && !unlockedTabs.has(currentTabId);
+
+            if (isLocked) {
+                const lockedDiv = document.createElement('div');
+                lockedDiv.className = 'locked-screen';
+                lockedDiv.innerHTML = `
+                    <span class="locked-icon">🔒✨</span>
+                    <h3>Conteúdo Protegido • Mega da Virada</h3>
+                    <p style="color:#b7d7c8; font-size:0.9rem">É necessário senha para visualizar estes jogos.</p>
+                `;
+                const unlockBtn = document.createElement('button');
+                unlockBtn.type = 'button';
+                unlockBtn.className = 'btn-unlock';
+                unlockBtn.textContent = 'Desbloquear 🔓';
+                unlockBtn.addEventListener('click', () => attemptSelectTab(currentTabId));
+                lockedDiv.appendChild(unlockBtn);
+                grid.appendChild(lockedDiv);
+                return;
+            }
+
+            const displayGames = localGames.map((game) => {
+                const nums = Array.isArray(game.numbers) ? game.numbers.slice(0, 6) : [];
+                let hits = 0;
+                nums.forEach((n) => {
+                    if (localDrawnNumbers.includes(n)) hits++;
+                });
+                return { ...game, numbers: nums, hits };
+            });
+
+            if (currentSort === 'hits' || isGeral) {
+                displayGames.sort((a, b) => b.hits - a.hits || (a.order || 0) - (b.order || 0));
+                grid.classList.add('sorting-mode-hits');
+                grid.classList.remove('sorting-mode-manual');
+            } else {
+                displayGames.sort((a, b) => (a.order || 9999) - (b.order || 9999));
+                grid.classList.remove('sorting-mode-hits');
+                grid.classList.add('sorting-mode-manual');
+            }
+
+            grid.classList.toggle('selection-mode', isSelectionMode);
+
+            if (displayGames.length === 0) {
+                grid.innerHTML = '<div style="text-align:center; grid-column: 1/-1; color: #ffe89e; margin-top:20px;">🍀 Nenhum jogo encontrado nesta aba.</div>';
+                return;
+            }
+
+            displayGames.forEach((game, idx) => {
+                let htmlBalls = '';
+                game.numbers.forEach((n) => {
+                    const isHit = localDrawnNumbers.includes(n);
+                    htmlBalls += `<div class="ball-micro ${isHit ? 'hit' : ''}">${n < 10 ? '0' + n : n}</div>`;
+                });
+
+                let winClass = '';
+                let statusText = '';
+                if (game.hits === 4) { winClass = 'win-4'; statusText = '🥂 QUADRA! ✨'; }
+                if (game.hits === 5) { winClass = 'win-5'; statusText = '🎆 QUINA! 🔥'; }
+                if (game.hits === 6) { winClass = 'win-6'; statusText = '👑 SENA! MILIONÁRIO! 🍾'; }
+
+                const isSelected = selectedGames.has(game.id);
+                const card = document.createElement('div');
+                card.className = `game-card ${winClass} ${isSelected ? 'selected-card' : ''} ${isSelectionMode ? 'selectable-card' : ''}`;
+
+                if (isSelectionMode) {
+                    card.addEventListener('click', () => toggleGameSelection(game.id));
+                }
+
+                const displayOrder = game.order || (idx + 1);
+                const headerDiv = document.createElement('div');
+                headerDiv.className = 'card-header';
+                headerDiv.dataset.rank = String(idx + 1);
+
+                if (isSelectionMode) {
+                    headerDiv.innerHTML = `
+                        <div class="order-control">
+                            <input type="checkbox" class="select-checkbox" ${isSelected ? 'checked' : ''} disabled>
+                            <span style="font-size:0.9rem; font-weight:bold; margin-left:5px; color:#fff6c2">#${displayOrder}</span>
+                        </div>
+                    `;
+                } else if (isGeral) {
+                    const pool = localTabs.find(t => t.id === game.bolaoId);
+                    const bolaoBadge = pool
+                        ? `<div class="bolao-badge">${pool.name}</div>`
+                        : `<div class="bolao-badge orphan">Sem Bolão</div>`;
+                    headerDiv.innerHTML = `
+                        <div class="order-control"><span class="hash-symbol">#</span><span style="font-weight:800; font-size:1rem; color:#fff6c2">${displayOrder}</span></div>
+                        ${bolaoBadge}
+                    `;
+                } else {
+                    const orderDiv = document.createElement('div');
+                    orderDiv.className = 'order-control';
+
+                    const hashSpan = document.createElement('span');
+                    hashSpan.className = 'hash-symbol';
+                    hashSpan.textContent = '#';
+
+                    const inputPos = document.createElement('input');
+                    inputPos.className = 'input-pos';
+                    inputPos.type = 'number';
+                    inputPos.value = String(displayOrder);
+                    inputPos.disabled = !isAdminMode;
+                    inputPos.addEventListener('click', (e) => e.stopPropagation());
+                    inputPos.addEventListener('change', (e) => changeOrder(game.id, e.target.value));
+
+                    orderDiv.appendChild(hashSpan);
+                    orderDiv.appendChild(inputPos);
+                    headerDiv.appendChild(orderDiv);
+                }
+
+                const bodyDiv = document.createElement('div');
+                bodyDiv.className = 'card-body';
+                bodyDiv.innerHTML = htmlBalls;
+
+                const footerDiv = document.createElement('div');
+                footerDiv.className = `status-footer ${game.hits >= 4 ? 'active' : ''}`;
+                footerDiv.textContent = statusText || (game.hits > 0 ? `🍀 ${game.hits} ${game.hits === 1 ? 'acerto' : 'acertos'}` : '');
+
+                card.appendChild(headerDiv);
+                card.appendChild(bodyDiv);
+                card.appendChild(footerDiv);
+                grid.appendChild(card);
+            });
+        }
+
+        async function addGame() {
+            if (!isAdminMode || !currentTabId || currentTabId === TAB_GERAL) return;
+
+            const inputs = ['n1', 'n2', 'n3', 'n4', 'n5', 'n6'].map(id => document.getElementById(id));
+            const rawValues = inputs.map(el => parseInt(el.value, 10));
+
+            if (rawValues.length !== 6 || rawValues.some(v => isNaN(v) || v < 1 || v > 60)) {
+                showToast('Preencha exatamente 6 dezenas entre 01 e 60.', 'error');
+                return;
+            }
+
+            const uniqueNums = [...new Set(rawValues)];
+            if (uniqueNums.length !== 6) {
+                showToast('O jogo deve ter 6 dezenas únicas (sem repetição).', 'error');
+                return;
+            }
+
+            uniqueNums.sort((a, b) => a - b);
+            const maxOrder = localGames.reduce((max, g) => Math.max(max, Number(g.order) || 0), 0);
+
+            try {
+                setLoading(50);
+                await addDoc(collection(db, "jogos"), {
+                    bolaoId: currentTabId,
+                    numbers: uniqueNums,
+                    order: maxOrder + 1,
+                    createdAt: Date.now()
+                });
+                inputs.forEach(el => { el.value = ''; });
+                inputs[0].focus();
+                setLoading(100);
+                showToast('🍀 Jogo de 6 dezenas adicionado!', 'success');
+            } catch (e) {
+                setLoading(100);
+                console.error(e);
+                showToast('Erro ao adicionar jogo.', 'error');
+            }
+        }
+
+        async function changeOrder(gameId, newOrder) {
+            if (!isAdminMode) return;
+            const val = parseInt(newOrder, 10);
+            if (isNaN(val) || val < 1) {
+                renderGames();
+                return;
+            }
+
+            try {
+                setLoading(50);
+                await updateDoc(doc(db, "jogos", gameId), { order: val });
+                setLoading(100);
+            } catch (e) {
+                setLoading(100);
+                console.error(e);
+                showToast('Erro ao atualizar posição.', 'error');
+            }
+        }
+
+        function toggleSelectMode() {
+            if (!isAdminMode) return;
+            isSelectionMode = !isSelectionMode;
+            if (!isSelectionMode) selectedGames.clear();
+            updateToolsVisibility();
+            renderGames();
+        }
+
+        function toggleGameSelection(gameId) {
+            if (selectedGames.has(gameId)) selectedGames.delete(gameId);
+            else selectedGames.add(gameId);
+            updateToolsVisibility();
+            renderGames();
+        }
+
+        async function deleteSelectedGames() {
+            if (!isAdminMode || selectedGames.size === 0) return;
+
+            const count = selectedGames.size;
+            const ok = await openDialog({
+                title: 'Excluir Jogos',
+                message: `Deseja excluir ${count} ${count === 1 ? 'jogo selecionado' : 'jogos selecionados'}?`,
+                confirmText: 'Excluir',
+                danger: true
+            });
+            if (!ok) return;
+
+            try {
+                setLoading(40);
+                const ids = Array.from(selectedGames);
+                for (let i = 0; i < ids.length; i += 450) {
+                    const batch = writeBatch(db);
+                    ids.slice(i, i + 450).forEach((id) => {
+                        batch.delete(doc(db, "jogos", id));
+                    });
+                    await batch.commit();
+                }
+                selectedGames.clear();
+                isSelectionMode = false;
+                updateToolsVisibility();
+                setLoading(100);
+                showToast(`${count} ${count === 1 ? 'jogo excluído' : 'jogos excluídos'}!`, 'success');
+            } catch (e) {
+                setLoading(100);
+                console.error(e);
+                showToast('Erro ao excluir jogos.', 'error');
+            }
+        }
+
+        // --- IMPORTAÇÃO EM MASSA (ESTRITAMENTE 6 DEZENAS EXATAS) ---
+        function openImportModal() {
+            if (!isAdminMode || currentTabId === TAB_GERAL) return;
+            const modal = document.getElementById('importModal');
+            const textarea = document.getElementById('importText');
+            textarea.value = '';
+            modal.classList.add('open');
+            setTimeout(() => textarea.focus(), 30);
+        }
+
+        function closeImportModal() {
+            document.getElementById('importModal').classList.remove('open');
+        }
+
+        async function processImport() {
+            if (!isAdminMode || !currentTabId || currentTabId === TAB_GERAL) return;
+
+            const text = document.getElementById('importText').value.trim();
+            if (!text) {
+                showToast('Cole ao menos um jogo para importar.', 'error');
+                return;
+            }
+
+            const lines = text.split(/\r?\n/);
+            const validGames = [];
+            const invalidLineNumbers = [];
+
+            lines.forEach((rawLine, index) => {
+                const line = rawLine.trim();
+                if (!line) return;
+
+                const matches = line.match(/\d+/g);
+                if (!matches || matches.length !== 6) {
+                    invalidLineNumbers.push(index + 1);
+                    return;
+                }
+
+                const parsed = matches.map(n => parseInt(n, 10));
+                const allInRange = parsed.every(n => n >= 1 && n <= 60);
+                const uniqueSorted = [...new Set(parsed)].sort((a, b) => a - b);
+
+                if (!allInRange || uniqueSorted.length !== 6) {
+                    invalidLineNumbers.push(index + 1);
+                    return;
+                }
+
+                validGames.push(uniqueSorted);
+            });
+
+            if (invalidLineNumbers.length > 0) {
+                const preview = invalidLineNumbers.slice(0, 6).join(', ');
+                const extra = invalidLineNumbers.length > 6 ? '...' : '';
+                showToast(`Linha(s) inválida(s): ${preview}${extra}. Cada jogo deve ter exatamente 6 dezenas únicas de 01 a 60.`, 'error');
+                return;
+            }
+
+            if (validGames.length === 0) {
+                showToast('Nenhum jogo válido encontrado (exatamente 6 dezenas de 01 a 60 por linha).', 'error');
+                return;
+            }
+
+            try {
+                setLoading(30);
+                const maxOrder = localGames.reduce((max, g) => Math.max(max, Number(g.order) || 0), 0);
+                const baseTime = Date.now();
+
+                for (let i = 0; i < validGames.length; i += 450) {
+                    const batch = writeBatch(db);
+                    const slice = validGames.slice(i, i + 450);
+                    slice.forEach((nums, offset) => {
+                        const newRef = doc(collection(db, "jogos"));
+                        batch.set(newRef, {
+                            bolaoId: currentTabId,
+                            numbers: nums,
+                            order: maxOrder + i + offset + 1,
+                            createdAt: baseTime + i + offset
+                        });
+                    });
+                    await batch.commit();
+                }
+
+                closeImportModal();
+                setLoading(100);
+                triggerCelebration(1);
+                showToast(`🎆 ${validGames.length} ${validGames.length === 1 ? 'jogo importado' : 'jogos importados'}!`, 'success');
+            } catch (e) {
+                setLoading(100);
+                console.error(e);
+                showToast('Erro ao importar jogos para o Firebase.', 'error');
+            }
+        }
+
+        // --- EXPOSIÇÃO GLOBAL E EVENTOS ---
+        window.toggleMasterLock = toggleMasterLock;
+        window.addDrawnNumber = addDrawnNumber;
+        window.createTab = createTab;
+        window.renameTab = renameTab;
+        window.deleteTab = deleteTab;
+        window.addGame = addGame;
+        window.changeOrder = changeOrder;
+        window.toggleSelectMode = toggleSelectMode;
+        window.toggleGameSelection = toggleGameSelection;
+        window.deleteSelectedGames = deleteSelectedGames;
+        window.openImportModal = openImportModal;
+        window.closeImportModal = closeImportModal;
+        window.processImport = processImport;
+        window.setSort = setSort;
+        window.attemptUnlock = attemptSelectTab;
+
+        document.getElementById('btn-master-lock').addEventListener('click', toggleMasterLock);
+        document.getElementById('btn-confirm-draw').addEventListener('click', addDrawnNumber);
+        document.getElementById('drawInput').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') addDrawnNumber();
+        });
+
+        document.getElementById('btn-add-tab').addEventListener('click', createTab);
+        document.getElementById('btn-add-game').addEventListener('click', addGame);
+        document.getElementById('tool-delete-bulk').addEventListener('click', deleteSelectedGames);
+        document.getElementById('tool-import').addEventListener('click', openImportModal);
+        document.getElementById('tool-select').addEventListener('click', toggleSelectMode);
+        document.getElementById('tool-sort-manual').addEventListener('click', () => setSort('manual'));
+        document.getElementById('btn-sort-hits').addEventListener('click', () => setSort('hits'));
+
+        document.getElementById('btn-import-cancel').addEventListener('click', closeImportModal);
+        document.getElementById('btn-import-confirm').addEventListener('click', processImport);
+        document.getElementById('importModal').addEventListener('click', (e) => {
+            if (e.target.id === 'importModal') closeImportModal();
+        });
+
+        const addInputs = ['n1', 'n2', 'n3', 'n4', 'n5', 'n6'].map(id => document.getElementById(id));
+        addInputs.forEach((input, index) => {
+            input.addEventListener('input', () => {
+                if (input.value.length >= 2 && index < addInputs.length - 1) {
+                    addInputs[index + 1].focus();
+                }
+            });
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') addGame();
+            });
+        });
+
+        // Aplica estado visual do modo admin se restaurado da sessão ao recarregar
+        if (isAdminMode) {
+            updateUIState();
+        }
+
+        // --- INICIALIZAÇÃO FIRESTORE ---
+        onSnapshot(drawDocRef, (docSnap) => {
+            localDrawnNumbers = docSnap.exists() ? (docSnap.data().numeros || []) : [];
+            renderDrawHistory();
+            renderGames();
+        }, (error) => {
+            console.error('Erro ao escutar sorteio:', error);
+            showToast('Erro de conexão com o Firestore (sorteio).', 'error');
+        });
+
+        onSnapshot(tabOrderDocRef, (docSnap) => {
+            tabOrder = docSnap.exists() && Array.isArray(docSnap.data().order) ? docSnap.data().order : [];
+            tabOrderLoaded = true;
+            renderTabs();
+            ensureInitialTabSelected();
+        }, (error) => {
+            console.error('Erro ao escutar ordem das abas:', error);
+            tabOrderLoaded = true;
+            renderTabs();
+            ensureInitialTabSelected();
+        });
+
+        onSnapshot(query(collection(db, "boloes"), orderBy("createdAt")), (snapshot) => {
+            localTabs = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+            tabsLoaded = true;
+            renderTabs();
+            ensureInitialTabSelected();
+        }, (error) => {
+            console.error('Erro ao escutar bolões:', error);
+            tabsLoaded = true;
+            renderTabs();
+            ensureInitialTabSelected();
+            showToast('Verifique as regras do Firestore para a coleção "boloes".', 'error');
+        });
+    </script>
+</body>
+</html>
